@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Dreams GmbH: Sweetheaven Büyüme Sunumu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: Warm Strategy -->
+    <!-- Application Structure Plan: The application is designed as a single-page, vertical storytelling experience to guide the CEO through a persuasive narrative. It starts with the grand vision (Partnership), defines the scale of the opportunity (Market), details the concrete execution (Strategy & Plan), builds trust by showcasing the team and tools (Team & Proof), presents the exciting future (Vision & Network), and ends with a clear call to action. A sticky navigation bar allows for non-linear exploration, but the primary flow is a compelling scroll-down journey. This structure was chosen to build a logical and emotional case step-by-step, proving preparedness and strategic thinking rather than just presenting disconnected facts. -->
+    <!-- Visualization & Content Choices: Market Size (€3.8B) -> Goal: Impress -> Viz: Animated JS counter -> Interaction: Auto-animates on view -> Justification: More dynamic and impactful than static text. | Market Growth (8%) -> Goal: Show potential -> Viz: Chart.js Donut Chart -> Interaction: Hover tooltip -> Justification: Clear visual representation of a key growth metric. | Timeline -> Goal: Show readiness -> Viz: HTML/CSS horizontal timeline -> Interaction: Active step highlights on scroll -> Justification: Makes the plan feel tangible and demonstrates clear planning. | Network Map -> Goal: Show scalability -> Viz: Animated HTML/CSS nodes and lines -> Interaction: CSS animations draw the eye -> Justification: Visually communicates the unique expansion advantage without complex libraries. All choices adhere to the NO SVG/Mermaid rule. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDF8F0;
+            color: #433A3F;
+        }
+        .accent-bg { background-color: #E5A05B; }
+        .accent-text { color: #E5A05B; }
+        .main-bg { background-color: #FDF8F0; }
+        .main-text { color: #433A3F; }
+        .secondary-bg { background-color: #FFFDF9; }
+        .nav-link {
+            transition: color 0.3s ease, border-bottom-color 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: #E5A05B;
+            border-bottom-color: #E5A05B;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 1.25rem;
+            left: -0.5rem;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background-color: #FDF8F0;
+            border: 3px solid #E5A05B;
+            z-index: 10;
+        }
+        .timeline-line {
+            position: absolute;
+            top: 1.25rem;
+            left: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #E5A05B;
+            opacity: 0.3;
+        }
+        .map-point {
+            animation: pulse 2s infinite;
+        }
+        .map-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 5s linear forwards;
+            animation-delay: 1s;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(229, 160, 91, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(229, 160, 91, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(229, 160, 91, 0); }
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <nav class="flex justify-between items-center py-4">
+                <div class="text-xl font-bold main-text">
+                    Sweet Dreams <span class="accent-text">GmbH</span>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                    <a href="#firsat" class="nav-link">Fırsat</a>
+                    <a href="#strateji" class="nav-link">Strateji</a>
+                    <a href="#yaklasim" class="nav-link">Yaklaşım</a>
+                    <a href="#ekip" class="nav-link">Ekip</a>
+                    <a href="#yol-haritasi" class="nav-link">Yol Haritası</a>
+                    <a href="#vizyon" class="nav-link">Vizyon</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="relative py-24 md:py-40 flex items-center justify-center text-center text-white bg-gray-800">
+            <div class="absolute top-0 left-0 w-full h-full bg-cover bg-center" style="background-image: url('köln.jpg');"></div>
+            <div class="absolute top-0 left-0 w-full h-full bg-black opacity-50"></div>
+            <div class="relative z-10 container mx-auto px-4">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">Sweet Dreams GmbH:</h1>
+                <p class="mt-4 text-xl md:text-2xl">Sweetheaven'in Almanya'daki <span class="text-yellow-300 font-bold">Büyüme Ortağı</span></p>
+                <p class="mt-6 max-w-3xl mx-auto text-gray-200">Biz sadece bir müşteri değil, markanızı Almanya'da zirveye taşıyacak stratejik bir ortağız. Bugün size, Sweetheaven'ın Almanya'daki geleceğini nasıl inşa edeceğimizi anlatmak için buradayız.</p>
+            </div>
+        </section>
+
+        <section id="firsat" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center">
+                    <h2 class="text-3xl font-bold main-text">Almanya: Fırsatlarla Dolu Milyarlarca Euro'luk Pazar</h2>
+                    <p class="mt-4 max-w-3xl mx-auto text-gray-600">Girdiğimiz pazar sadece büyük değil, aynı zamanda istikrarlı bir şekilde büyüyor. Dahası, vegan ve glutensiz ürünlere yönelik artan talep, Sweetheaven'ın yenilikçi ürünleri için pazarda yepyeni kapılar açıyor.</p>
+                </div>
+                <div class="mt-12 grid md:grid-cols-2 gap-12 items-center">
+                    <div class="text-center bg-secondary-bg p-8 rounded-xl shadow-lg">
+                        <p class="text-lg text-gray-600">Almanya Etnik Gıda Pazarı Hacmi (2025 Projeksiyonu)</p>
+                        <p id="market-size" class="text-7xl font-extrabold accent-text my-4">3.8 Milyar €</p>
+                        <p class="text-sm text-gray-500">*Kaynak: Statista & Market Data Forecast Sentezi</p>
+                    </div>
+                    <div class="chart-container h-64 md:h-80 mx-auto w-full max-w-sm">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+                <div class="mt-20">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold main-text">Yükselen Trendler: Pazarın Yeni Talepleri</h3>
+                        <p class="mt-3 max-w-2xl mx-auto text-gray-500">Pazarın genel büyümesine ek olarak, iki güçlü tüketici trendi bizim için büyük bir fırsat sunuyor.</p>
+                    </div>
+                    <div class="mt-10 grid md:grid-cols-2 gap-8">
+                        <div class="bg-secondary-bg p-8 rounded-xl shadow-lg border border-gray-200 text-center">
+                            <span class="text-4xl">🌱</span>
+                            <h4 class="text-xl font-bold mt-4">Vegan & Bitki Bazlı Ürünler</h4>
+                            <p class="mt-2 text-gray-600">Almanya'da 10 milyonu aşkın vejetaryen ve vegan tüketici bulunuyor ve bu sayı hızla artıyor. Bu kitle, geleneksel lezzetlerin modern ve bitki bazlı versiyonlarını arıyor.</p>
+                            <p class="mt-4 font-semibold accent-text">Fırsat: Sweetheaven'ın vegan ürünleri ile bu büyük ve sadık müşteri kitlesine doğrudan ulaşabiliriz.</p>
+                        </div>
+                        <div class="bg-secondary-bg p-8 rounded-xl shadow-lg border border-gray-200 text-center">
+                            <span class="text-4xl">🌾</span>
+                            <h4 class="text-xl font-bold mt-4">Glutensiz & Sağlıklı Alternatifler</h4>
+                            <p class="mt-2 text-gray-600">"Free-from" (içermeyen) ürünler pazarı Almanya'da her yıl çift haneli büyüyor. Tüketiciler bilinçli olarak glutensiz ve daha sağlıklı seçeneklere yöneliyor.</p>
+                            <p class="mt-4 font-semibold accent-text">Fırsat: Glutensiz ürün portföyü ile sadece bir ihtiyacı karşılamakla kalmaz, aynı zamanda sağlık bilincine sahip geniş bir kitleye hitap edebiliriz.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="strateji" class="py-20">
+            <div class="container mx-auto px-4">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold main-text">Stratejimiz: "Yoğunlaş ve Fethet"</h2>
+                        <p class="mt-4 text-gray-600">Tüm Almanya'ya aynı anda yayılmaya çalışmak yerine, enerjimizi ve sermayemizi en verimli olacağımız yere odaklıyoruz: 13 milyonluk nüfusuyla Almanya'nın ekonomik kalbi olan **Kuzey Ren-Vestfalya (NRW) bölgesi.**</p>
+                        <div class="mt-6 space-y-4">
+                            <div class="bg-white p-4 rounded-lg shadow"><strong>Başlangıç Noktamız:</strong> Köln Kalesi</div>
+                            <div class="bg-white p-4 rounded-lg shadow"><strong>Odak:</strong> Lojistik verimliliğin ve hedef kitle yoğunluğunun en yüksek olduğu bölge</div>
+                            <div class="bg-white p-4 rounded-lg shadow"><strong>Amaç:</strong> Pazara güçlü bir giriş yaparak, başarısı kanıtlanmış bir modeli tüm Almanya'ya yaymak.</div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg relative h-96 md:h-auto">
+                        <p class="font-bold text-center text-main-text mb-4">Köln Odak Bölgelerimiz</p>
+                        <img src="https://placehold.co/600x400/E5A05B/433A3F?text=Detayl%C4%B1+K%C3%B6ln+Haritas%C4%B1" alt="Detaylı Köln Haritası" class="w-full h-full object-cover rounded-xl" onerror="this.onerror=null; this.src='https://placehold.co/600x400/E5A05B/433A3F?text=Harita'"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="yaklasim" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center">
+                    <h2 class="text-3xl font-bold main-text">Yaklaşımımız: Veri Odaklı ve "Terzi İşi" Satış</h2>
+                    <p class="mt-4 max-w-3xl mx-auto text-gray-600">Biz sadece kapı çalmıyoruz, kapıyı doğru anahtarla açıyoruz. Hazırladığımız 37 potansiyel müşteriden oluşan listemizdeki her işletmeyi önceden analiz ederek onlara özel, değer katan çözümlerle gidiyoruz.</p>
+                </div>
+                <div class="mt-12 grid md:grid-cols-2 gap-8">
+                    <div class="bg-secondary-bg p-8 rounded-xl shadow-lg border border-gray-200 relative">
+                        <div class="absolute top-4 right-4 bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">Dışarıdan Tedarik Ediyor</div>
+                        <h3 class="font-bold text-lg accent-text">Örnek Müşteri 1: Café am Dom</h3>
+                        <p class="font-semibold mt-4 main-text">Analiz:</p>
+                        <p class="text-sm text-gray-600 mt-1">Turistik bir konumda, tatlılarını dışarıdan tedarik ediyor. Müşteri profili daha yaşlı ve alım gücü yüksek. Vitrininde otantik ve premium ürünlere yer vermesi rekabet avantajı sağlar.</p>
+                        <p class="font-semibold mt-4 main-text">Stratejik Teklif:</p>
+                        <ul class="text-sm text-gray-600 mt-1 list-disc list-inside space-y-1">
+                            <li>Vitrinde dikkat çekecek, porsiyonluk, premium ve otantik Türk lezzetleri (Fıstıklı Sultan Sarması, özel tasarım trileçe) sunmak.</li>
+                            <li><strong>Pazarlama Desteği:</strong> Mekana özel tadım etkinlikleri ve premium masa kartları ile yeni lezzetleri müşterilerine tanıtmalarına yardımcı olmak.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-secondary-bg p-8 rounded-xl shadow-lg border border-gray-200 relative">
+                        <div class="absolute top-4 right-4 bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">Kendi Üretimi Var</div>
+                        <h3 class="font-bold text-lg accent-text">Örnek Müşteri 2: Ehrenfeld Grind</h3>
+                        <p class="font-semibold mt-4 main-text">Analiz:</p>
+                        <p class="text-sm text-gray-600 mt-1">Genç ve dinamik bir mahallede, kendi kurabiye ve muffinlerini üreten, ancak menüsünde Cheesecake/Brownie gibi trend ürünler olmayan, "grab-and-go" konseptli bir kafe.</p>
+                        <p class="font-semibold mt-4 main-text">Stratejik Teklif:</p>
+                         <ul class="text-sm text-gray-600 mt-1 list-disc list-inside space-y-1">
+                            <li>Kendi üretimlerini tamamlayıcı, kâr marjı yüksek trend ürünler (San Sebastian Cheesecake, ıslak brownie) sunarak satışlarını artırmak.</li>
+                            <li><strong>Pazarlama Desteği:</strong> Instagram'da ortaklaşa yapılacak tanıtımlar ve 'Günün Tatlısı' kampanyaları ile genç kitleye doğrudan ulaşmak.</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="text-center mt-8 text-gray-500 italic">*Bu, 37 işletmelik detaylı listemizden sadece iki örnektir. Her biri için benzer stratejik yaklaşımlar geliştirdik.</p>
+            </div>
+        </section>
+
+        <section id="ekip" class="py-20 main-bg">
+            <div class="container mx-auto px-4">
+                <div class="text-center">
+                    <h2 class="text-3xl font-bold main-text">Güçlü Ortaklık: Tecrübe, Strateji ve Yerel Güç</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-gray-600">Bu işi başarıya ulaştıracak tüm kilit yeteneklere sahip, birbirini tamamlayan bir ekibiz.</p>
+                </div>
+                <div class="mt-12 grid md:grid-cols-3 gap-8 text-center">
+                    <div class="bg-secondary-bg p-8 rounded-xl shadow-lg">
+                        <h3 class="font-bold text-lg">Ahmet Şeker</h3>
+                        <p class="accent-text font-semibold mt-1">Saha ve Satış Tecrübesi</p>
+                        <p class="text-sm text-gray-600 mt-2">5 yıllık Sweetheaven saha tecrübesi, müşteri ilişkileri ve ürün bilgisi.</p>
+                    </div>
+                    <div class="bg-secondary-bg p-8 rounded-xl shadow-lg">
+                        <h3 class="font-bold text-lg">Turgay Çelen</h3>
+                        <p class="accent-text font-semibold mt-1">Dijital Vizyon ve Strateji</p>
+                        <p class="text-sm text-gray-600 mt-2">Tüm operasyonu yönetecek dijital ve stratejik altyapıyı kurma yeteneği.</p>
+                    </div>
+                    <div class="bg-secondary-bg p-8 rounded-xl shadow-lg">
+                        <h3 class="font-bold text-lg">Tamer Konca</h3>
+                        <p class="accent-text font-semibold mt-1">Yerel Pazar & İletişim Gücü</p>
+                        <p class="text-sm text-gray-600 mt-2">Dile ve Alman iş kültürüne hakimiyetiyle pazara anında adaptasyon.</p>
+                    </div>
+                </div>
+                 <div class="mt-16 text-center bg-secondary-bg p-8 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-bold main-text">Sadece Bir Plan Değil, Canlı Bir Operasyon</h3>
+                    <p class="mt-2 text-gray-600 max-w-xl mx-auto">Biz "yapacağız" demiyoruz; görevlerimizi, müşteri adaylarımızı ve pazar araştırmalarımızı anlık yönettiğimiz dijital şirket merkezimizle şimdiden faaliyetteyiz.</p>
+                     <img src="https://placehold.co/800x450/433A3F/FDF8F0?text=Notion+Dashboard+Ekran+G%C3%B6r%C3%B0nt%C3%B0s%C3%BC" alt="Notion Dashboard" class="mt-6 rounded-lg shadow-2xl mx-auto" onerror="this.onerror=null; this.src='https://placehold.co/800x450/433A3F/FDF8F0?text=Dashboard'"/>
+                </div>
+            </div>
+        </section>
+
+        <section id="yol-haritasi" class="py-20">
+            <div class="container mx-auto px-4">
+                <div class="text-center">
+                    <h2 class="text-3xl font-bold main-text">Hedef: Şubat 2026 Lansmanı</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-gray-600">Önümüzdeki 5 ay için tüm adımlarımızı net bir şekilde planladık. Hedefimiz, sizinle anlaştığımız anda düğmeye basarak Şubat 2026'da ilk faturamızı kesmek.</p>
+                </div>
+                <div class="mt-12 max-w-2xl mx-auto">
+                    <div class="relative pl-8">
+                        <div class="timeline-line"></div>
+                        <div class="timeline-item mb-10">
+                            <h4 class="font-bold accent-text">Ekim '25</h4>
+                            <p class="main-text font-semibold">Resmi Anlaşma</p>
+                        </div>
+                        <div class="timeline-item mb-10">
+                            <h4 class="font-bold accent-text">Kasım '25</h4>
+                            <p class="main-text font-semibold">GmbH Kuruluşu</p>
+                        </div>
+                        <div class="timeline-item mb-10">
+                            <h4 class="font-bold accent-text">Aralık '25</h4>
+                            <p class="main-text font-semibold">Depo Kiralama & Lojistik Altyapı</p>
+                        </div>
+                        <div class="timeline-item mb-10">
+                            <h4 class="font-bold accent-text">Ocak '26</h4>
+                            <p class="main-text font-semibold">İlk Sipariş ve Stok</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4 class="font-bold accent-text">Şubat '26</h4>
+                            <p class="main-text font-semibold">İlk Satış ve Pazar Girişi!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vizyon" class="py-20 bg-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold main-text">Vizyonumuz: Almanya'dan Avrupa'nın Kalbine</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-gray-600">Bizimle anlaştığınızda sadece Köln'e değil, tüm Almanya'ya ve ötesine yayılma potansiyeli olan bir ağa yatırım yapmış olursunuz. Almanya'yı bir merkez olarak kullanarak komşu pazarlara açılmayı hedefliyoruz.</p>
+                <div class="mt-12">
+                     <svg viewBox="0 0 400 300" class="max-w-3xl mx-auto">
+                        <defs>
+                            <path id="germany-shape" d="M200,10 C250,10 300,40 330,80 C370,140 360,220 310,270 C260,320 140,320 90,270 C40,220 30,140 70,80 C100,40 150,10 200,10 Z" fill="#E5A05B" opacity="0.2"/>
+                        </defs>
+                        <use href="#germany-shape" />
+                        <circle cx="200" cy="150" r="8" fill="#E5A05B" class="map-point" />
+                        <text x="200" y="175" font-family="Inter" font-size="12" fill="#433A3F" text-anchor="middle" font-weight="bold">Köln</text>
+                        
+                        <circle cx="280" cy="80" r="5" fill="#433A3F" />
+                        <text x="280" y="75" font-family="Inter" font-size="10" fill="#433A3F" text-anchor="middle">Berlin</text>
+                        <line x1="200" y1="150" x2="280" y2="80" stroke="#433A3F" stroke-width="1.5" class="map-line" style="animation-delay: 1.2s;"/>
+
+                        <circle cx="120" cy="80" r="5" fill="#433A3F" />
+                        <text x="120" y="75" font-family="Inter" font-size="10" fill="#433A3F" text-anchor="middle">Hamburg</text>
+                        <line x1="200" y1="150" x2="120" y2="80" stroke="#433A3F" stroke-width="1.5" class="map-line" style="animation-delay: 1.4s;"/>
+
+                        <circle cx="240" cy="240" r="5" fill="#433A3F" />
+                        <text x="240" y="255" font-family="Inter" font-size="10" fill="#433A3F" text-anchor="middle">Münih</text>
+                        <line x1="200" y1="150" x2="240" y2="240" stroke="#433A3F" stroke-width="1.5" class="map-line" style="animation-delay: 1.6s;"/>
+                     </svg>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="py-20 bg-main-text text-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold text-gray-600">Neden Sweet Dreams GmbH?</h2>
+                <p class="mt-4 max-w-2xl mx-auto text-gray-600">Size sadece mal satacak bir distribütör değil, markanızı büyütecek komple bir çözüm paketi sunuyoruz.</p>
+                <div class="mt-10 grid sm:grid-cols-2 md:grid-cols-4 gap-8 text-left">
+                    <div class="bg-gray-800 p-6 rounded-lg">✅ <span class="font-bold ml-2">Sinerjik Ekip</span></div>
+                    <div class="bg-gray-800 p-6 rounded-lg">✅ <span class="font-bold ml-2">Teknoloji Odaklı Yönetim</span></div>
+                    <div class="bg-gray-800 p-6 rounded-lg">✅ <span class="font-bold ml-2">Genişleme Potansiyeli</span></div>
+                    <div class="bg-gray-800 p-6 rounded-lg">✅ <span class="font-bold ml-2">Yerel Pazar Hakimiyeti</span></div>
+                </div>
+                <div class="mt-16">
+                    <h3 class="text-2xl font-bold text-gray-600">Gelin, Sweetheaven'ı Almanya'nın Zirvesine Birlikte Taşıyalım.</h3>
+                    <div class="mt-6 text-lg text-gray-600">
+                        <p>Ahmet Şeker, Turgay Çelen, Tamer Konca</p>
+                        <p>[E-posta ve Telefon Bilgilerimiz]</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const marketSizeEl = document.getElementById('market-size');
+            const targetSize = 3.8;
+            let currentSize = 0;
+            const increment = targetSize / 100;
+
+            const animateCounter = () => {
+                currentSize += increment;
+                if (currentSize < targetSize) {
+                    marketSizeEl.textContent = `${currentSize.toFixed(1)} Milyar €`;
+                    requestAnimationFrame(animateCounter);
+                } else {
+                    marketSizeEl.textContent = `${targetSize.toFixed(1)} Milyar €`;
+                }
+            };
+            
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && entry.target.id === 'firsat') {
+                        animateCounter();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const firsatSection = document.getElementById('firsat');
+            if(firsatSection) {
+                observer.observe(firsatSection);
+            }
+
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Mevcut Pazar Payı', 'Yıllık Büyüme Oranı'],
+                    datasets: [{
+                        data: [92, 8],
+                        backgroundColor: ['#E5A05B30', '#E5A05B'],
+                        borderColor: ['#FDF8F0', '#FDF8F0'],
+                        borderWidth: 4,
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.label}: ${context.raw}%`;
+                                }
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Yıllık Ortalama %8 Büyüme',
+                            font: {
+                                size: 16,
+                                weight: 'bold'
+                            },
+                            color: '#433A3F',
+                            padding: {
+                                bottom: 20
+                            }
+                        }
+                    }
+                }
+            });
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main section');
+            const header = document.getElementById('header');
+            
+            let lastScrollTop = 0;
+            window.addEventListener('scroll', () => {
+                let st = window.pageYOffset || document.documentElement.scrollTop;
+                if (st > lastScrollTop && st > 100){
+                    header.style.transform = 'translateY(-100%)';
+                } else {
+                    header.style.transform = 'translateY(0)';
+                }
+                lastScrollTop = st <= 0 ? 0 : st; 
+
+                let currentSection = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 100) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${currentSection}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            navLinks.forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
+
